@@ -16,7 +16,7 @@ const ShadowPuff := preload("res://scripts/shadow_puff.gd")
 const Checkpoint := preload("res://scripts/checkpoint.gd")
 const SKY_SHADER := preload("res://shaders/night_sky.gdshader")
 
-const LEVEL_NAMES := {1: "Bedroom", 2: "Dream Island", 3: "Starlight Spires"}
+const LEVEL_NAMES := {1: "Yatak Odası", 2: "Rüya Adası", 3: "Yıldız Kuleleri"}
 ## Which level to build. Static so it survives reload_current_scene() — the end-of-level
 ## "next level" button sets it and reloads.
 static var current_level := 1
@@ -728,22 +728,22 @@ func _on_hp_changed(hp: int) -> void:
 
 
 func _end_data(won: bool) -> Dictionary:
-	var rank := "Sleepyhead"
+	var rank := "Uykucu"
 	var rank_stars := 1
 	if stars == stars_total:
-		rank = "Dream Master"
+		rank = "Rüya Ustası"
 		rank_stars = 3
 	elif stars >= stars_total * 0.6:
-		rank = "Cozy Cloud-Hopper"
+		rank = "Bulut Zıplayıcısı"
 		rank_stars = 2
 	var next: int = {1: 2, 2: 3, 3: 1}.get(current_level, 1)
 	var d := {"won": won, "stars": stars, "sheep": sheep,
 		"sheep_needed": SHEEP_NEEDED, "rank": rank, "rank_stars": rank_stars,
-		"next_level": next, "next_label": ({1: "Back to Bedroom", 2: "Dream Island", 3: "Starlight Spires"}[next])}
+		"next_level": next, "next_label": ({1: "Yatak Odasına Dön", 2: "Rüya Adası", 3: "Yıldız Kuleleri"}[next])}
 	if current_level == 3:
-		d["sub"] = "Pip reached the top of the Starlight Spires. Sweet dreams!" if won else "The Nightcap gang woke Pip up..."
+		d["sub"] = "Pip Yıldız Kulelerinin zirvesine ulaştı. Tatlı rüyalar!" if won else "Gece Şapkası çetesi Pip'i uyandırdı..."
 	elif current_level == 2:
-		d["sub"] = "Pip stepped through the Dream Door. Sweet dreams!" if won else "The Nightcap gang woke Pip up..."
+		d["sub"] = "Pip Rüya Kapısından geçti. Tatlı rüyalar!" if won else "Gece Şapkası çetesi Pip'i uyandırdı..."
 	return d
 
 
