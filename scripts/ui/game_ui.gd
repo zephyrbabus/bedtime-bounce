@@ -174,11 +174,11 @@ func _build_title() -> void:
 	var ph := HBoxContainer.new()
 	ph.add_theme_constant_override("separation", 10)
 	ph.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ph.add_child(Kit.label("Press", 26, Kit.CREAM, 7))
+	ph.add_child(Kit.label("Rüyaya geçmek için", 24, Kit.CREAM, 7))
 	ph.add_child(Kit.keycap("Space", 20))
-	ph.add_child(Kit.label("or", 22, Kit.LAVENDER_SOFT, 6))
+	ph.add_child(Kit.label("veya", 22, Kit.LAVENDER_SOFT, 6))
 	ph.add_child(Kit.keycap("Enter", 20))
-	ph.add_child(Kit.label("to Dream", 26, Kit.GOLD_LIGHT, 7))
+	ph.add_child(Kit.label("tuşuna bas", 24, Kit.GOLD_LIGHT, 7))
 	_prompt = ph
 	_title.add_child(_prompt)
 
@@ -187,13 +187,13 @@ func _build_title() -> void:
 	_menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_title.add_child(_menu)
 	var items := [
-		["Start Dreaming", DreamButton.Variant.PRIMARY, "icon_star", func(): _on_play()],
-		["How to Play", DreamButton.Variant.SECONDARY, "icon_sheep_sleep", func(): open_controls()],
-		["Settings", DreamButton.Variant.SECONDARY, "icon_moon", func(): open_settings()],
-		["Credits", DreamButton.Variant.SECONDARY, "icon_pillow", func(): open_credits()],
+		["Rüyaya Başla", DreamButton.Variant.PRIMARY, "icon_star", func(): _on_play()],
+		["Nasıl Oynanır", DreamButton.Variant.SECONDARY, "icon_sheep_sleep", func(): open_controls()],
+		["Ayarlar", DreamButton.Variant.SECONDARY, "icon_moon", func(): open_settings()],
+		["Emeği Geçenler", DreamButton.Variant.SECONDARY, "icon_pillow", func(): open_credits()],
 	]
 	if not OS.has_feature("web"):
-		items.append(["Quit", DreamButton.Variant.GHOST, "", func(): get_tree().quit()])
+		items.append(["Çıkış", DreamButton.Variant.GHOST, "", func(): get_tree().quit()])
 	for it in items:
 		var b: Button = DreamButton.make(it[0], it[1], it[2], 330.0)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -212,12 +212,12 @@ func _build_title() -> void:
 	foot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	foot.add_child(Kit.keycap("↑", 14))
 	foot.add_child(Kit.keycap("↓", 14))
-	foot.add_child(Kit.label("Choose", 16, Kit.LAVENDER_SOFT, 5))
+	foot.add_child(Kit.label("Seç", 16, Kit.LAVENDER_SOFT, 5))
 	var sp := Control.new()
 	sp.custom_minimum_size.x = 10
 	foot.add_child(sp)
 	foot.add_child(Kit.keycap("Enter", 14))
-	foot.add_child(Kit.label("Select", 16, Kit.LAVENDER_SOFT, 5))
+	foot.add_child(Kit.label("Onayla", 16, Kit.LAVENDER_SOFT, 5))
 	_footer = foot
 	_footer.modulate.a = 0.0
 	_title.add_child(_footer)
@@ -436,7 +436,7 @@ func show_pause(info: Dictionary) -> void:
 	var vb: VBoxContainer = cv[1]
 	_pause_card = card
 	vb.add_child(_heading("head_pause", 420, 100))
-	vb.add_child(Kit.label("Shh... Pip is resting.", 20, Kit.LAVENDER_SOFT, 5))
+	vb.add_child(Kit.label("Şşş... Pip dinleniyor.", 20, Kit.LAVENDER_SOFT, 5))
 	var stats := HBoxContainer.new()
 	stats.alignment = BoxContainer.ALIGNMENT_CENTER
 	stats.add_theme_constant_override("separation", 12)
@@ -448,11 +448,11 @@ func show_pause(info: Dictionary) -> void:
 	vb.add_child(gap)
 	var btns: Array = []
 	var defs := [
-		["Resume", DreamButton.Variant.PRIMARY, "icon_star", func(): resume_pressed.emit()],
-		["How to Play", DreamButton.Variant.SECONDARY, "icon_sheep_sleep", func(): open_controls()],
-		["Settings", DreamButton.Variant.SECONDARY, "icon_moon", func(): open_settings()],
-		["Restart Night", DreamButton.Variant.SECONDARY, "icon_pillow", func(): restart_pressed.emit()],
-		["Main Menu", DreamButton.Variant.GHOST, "", func(): menu_pressed.emit()],
+		["Devam Et", DreamButton.Variant.PRIMARY, "icon_star", func(): resume_pressed.emit()],
+		["Nasıl Oynanır", DreamButton.Variant.SECONDARY, "icon_sheep_sleep", func(): open_controls()],
+		["Ayarlar", DreamButton.Variant.SECONDARY, "icon_moon", func(): open_settings()],
+		["Geceyi Yeniden Başlat", DreamButton.Variant.SECONDARY, "icon_pillow", func(): restart_pressed.emit()],
+		["Ana Menü", DreamButton.Variant.GHOST, "", func(): menu_pressed.emit()],
 	]
 	for d in defs:
 		var b: Button = DreamButton.make(d[0], d[1], d[2], 320.0)
@@ -494,7 +494,7 @@ func show_end(data: Dictionary) -> void:
 	var vb: VBoxContainer = cv[1]
 	_end_card = card
 	vb.add_child(_heading("head_win" if won else "head_lose", 560, 110))
-	var sub := "Pip floated off to dreamland. Sweet dreams!" if won else "The alarm clocks and coffee cups woke Pip up..."
+	var sub := "Pip rüyalar diyarına süzüldü. Tatlı rüyalar!" if won else "Çalar saatler ve kahve fincanları Pip'i uyandırdı..."
 	if data.has("sub"):
 		sub = data.sub
 	vb.add_child(Kit.label(sub, 21, Kit.LAVENDER_SOFT, 5))
@@ -512,9 +512,9 @@ func show_end(data: Dictionary) -> void:
 	vb.add_child(tray)
 
 	var star_lbl := Kit.label("0", 28, Kit.GOLD_LIGHT, 8)
-	_stat_row(grid, "icon_star", "Dream Stars", star_lbl)
+	_stat_row(grid, "icon_star", "Rüya Yıldızları", star_lbl)
 	var sheep_lbl := Kit.label("0", 28, Kit.CREAM, 8)
-	_stat_row(grid, "icon_sheep_awake", "Sleepy Sheep", sheep_lbl)
+	_stat_row(grid, "icon_sheep_awake", "Uykulu Koyunlar", sheep_lbl)
 
 	# rank ribbon
 	var rank_box: Control = null
@@ -544,9 +544,9 @@ func show_end(data: Dictionary) -> void:
 	var hb := HBoxContainer.new()
 	hb.alignment = BoxContainer.ALIGNMENT_CENTER
 	hb.add_theme_constant_override("separation", 16)
-	var again: Button = DreamButton.make("Play Again" if won else "Try Again", DreamButton.Variant.PRIMARY, "icon_star", 250.0)
+	var again: Button = DreamButton.make("Tekrar Oyna" if won else "Tekrar Dene", DreamButton.Variant.PRIMARY, "icon_star", 250.0)
 	again.pressed.connect(func(): restart_pressed.emit())
-	var menu: Button = DreamButton.make("Main Menu", DreamButton.Variant.GHOST, "", 200.0)
+	var menu: Button = DreamButton.make("Ana Menü", DreamButton.Variant.GHOST, "", 200.0)
 	menu.pressed.connect(func(): menu_pressed.emit())
 	hb.add_child(again)
 	var row: Array = [again]
@@ -668,7 +668,7 @@ func _modal_title(vb: VBoxContainer, text: String) -> void:
 
 
 func _back_button(vb: VBoxContainer) -> Button:
-	var b: Button = DreamButton.make("Back", DreamButton.Variant.PRIMARY, "", 220.0)
+	var b: Button = DreamButton.make("Geri", DreamButton.Variant.PRIMARY, "", 220.0)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	b.pressed.connect(close_modal)
 	vb.add_child(b)
@@ -679,13 +679,13 @@ func open_controls() -> void:
 	var cv := _vcard(14)
 	var card: Control = cv[0]
 	var vb: VBoxContainer = cv[1]
-	_modal_title(vb, "How to Play")
+	_modal_title(vb, "Nasıl Oynanır")
 
 	# goal strip
 	var goals := HBoxContainer.new()
 	goals.alignment = BoxContainer.ALIGNMENT_CENTER
 	goals.add_theme_constant_override("separation", 10)
-	var goal_defs := [["icon_star", "Collect dream stars"], ["icon_sheep_sleep", "Find 3 sleepy sheep"], ["icon_moon", "Reach the Sleepy Moon"]]
+	var goal_defs := [["icon_star", "Rüya yıldızlarını topla"], ["icon_sheep_sleep", "3 uykulu koyunu bul"], ["icon_moon", "Uykulu Aya ulaş"]]
 	for i in goal_defs.size():
 		var g: Array = goal_defs[i]
 		var chip := _stat_chip(g[0], g[1], Kit.GOLD if i == 0 else (Kit.LAVENDER_SOFT if i == 1 else Kit.PINK))
@@ -707,7 +707,7 @@ func open_controls() -> void:
 	grid.add_theme_constant_override("v_separation", 9)
 	tray.add_child(grid)
 	vb.add_child(tray)
-	for h in ["", "Keyboard & Mouse", "Gamepad"]:
+	for h in ["", "Klavye & Fare", "Oyun Kolu"]:
 		var hl := Kit.label(h, 16, Kit.LAVENDER, 4)
 		hl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		grid.add_child(hl)
@@ -715,13 +715,13 @@ func open_controls() -> void:
 	var X := Color(0.45, 0.6, 0.95)
 	var SH := Color(0.55, 0.5, 0.75)
 	var rows := [
-		["Move", [["k", "W"], ["k", "A"], ["k", "S"], ["k", "D"]], [["p", "L-Stick", SH]]],
-		["Jump · Double Jump", [["k", "Space"]], [["p", "A", A]]],
-		["Flutter Glide", [["t", "hold"], ["k", "Space"]], [["t", "hold"], ["p", "A", A]]],
-		["Pillow Dash", [["k", "Shift"]], [["p", "X", X], ["t", "/"], ["p", "RB", SH]]],
-		["Camera", [["t", "Mouse"], ["k", "Q"], ["k", "E"]], [["p", "R-Stick", SH]]],
-		["Pause", [["k", "Esc"]], [["p", "Start", SH]]],
-		["Restart", [["k", "R"]], [["p", "Back", SH]]],
+		["Hareket", [["k", "W"], ["k", "A"], ["k", "S"], ["k", "D"]], [["p", "L-Stick", SH]]],
+		["Zıpla · Çift Zıpla", [["k", "Space"]], [["p", "A", A]]],
+		["Süzül", [["t", "basılı"], ["k", "Space"]], [["t", "basılı"], ["p", "A", A]]],
+		["Yastık Atılışı", [["k", "Shift"]], [["p", "X", X], ["t", "/"], ["p", "RB", SH]]],
+		["Kamera", [["t", "Fare"], ["k", "Q"], ["k", "E"]], [["p", "R-Stick", SH]]],
+		["Duraklat", [["k", "Esc"]], [["p", "Start", SH]]],
+		["Yeniden Başlat", [["k", "R"]], [["p", "Back", SH]]],
 	]
 	for r in rows:
 		var al := Kit.label(r[0], 20, Kit.CREAM, 6)
@@ -744,7 +744,7 @@ func open_controls() -> void:
 	tip.alignment = BoxContainer.ALIGNMENT_CENTER
 	tip.add_theme_constant_override("separation", 10)
 	tip.add_child(Kit.icon_holder("icon_pillow", 36))
-	tip.add_child(Kit.label("Stomp grumpy alarm clocks & coffee cups from above!\nBounce on beds and pink pillows to soar higher.", 18, Kit.PINK.lightened(0.3), 5))
+	tip.add_child(Kit.label("Huysuz çalar saatlerin ve kahve fincanlarının üstüne zıpla!\nYataklarda ve pembe yastıklarda zıplayarak daha yükseğe çık.", 18, Kit.PINK.lightened(0.3), 5))
 	vb.add_child(tip)
 	var back := _back_button(vb)
 	_open_modal(card)
@@ -780,30 +780,30 @@ func open_settings() -> void:
 	var cv := _vcard(16)
 	var card: Control = cv[0]
 	var vb: VBoxContainer = cv[1]
-	_modal_title(vb, "Settings")
+	_modal_title(vb, "Ayarlar")
 	var grid := GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 20)
 	grid.add_theme_constant_override("v_separation", 14)
 	vb.add_child(grid)
 	var focusables: Array = []
-	focusables.append(_slider_row(grid, "Music", Settings.music, func(v: float):
+	focusables.append(_slider_row(grid, "Müzik", Settings.music, func(v: float):
 		Settings.music = v
 		Settings.apply(), false))
-	focusables.append(_slider_row(grid, "Sound Effects", Settings.sfx, func(v: float):
+	focusables.append(_slider_row(grid, "Ses Efektleri", Settings.sfx, func(v: float):
 		Settings.sfx = v
 		Settings.apply()))
-	var sens := _slider_row(grid, "Camera Speed", (Settings.sensitivity - 0.4) / 1.6, func(v: float):
+	var sens := _slider_row(grid, "Kamera Hızı", (Settings.sensitivity - 0.4) / 1.6, func(v: float):
 		Settings.sensitivity = 0.4 + v * 1.6)
 	focusables.append(sens)
-	var fs_lbl := Kit.label("Fullscreen", 22, Kit.CREAM, 6)
+	var fs_lbl := Kit.label("Tam Ekran", 22, Kit.CREAM, 6)
 	fs_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	grid.add_child(fs_lbl)
-	var fs: Button = DreamButton.make("On" if Settings.fullscreen else "Off", DreamButton.Variant.SECONDARY, "", 140.0)
+	var fs: Button = DreamButton.make("Açık" if Settings.fullscreen else "Kapalı", DreamButton.Variant.SECONDARY, "", 140.0)
 	fs.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	fs.pressed.connect(func():
 		Settings.fullscreen = not Settings.fullscreen
-		fs.text = "On" if Settings.fullscreen else "Off"
+		fs.text = "Açık" if Settings.fullscreen else "Kapalı"
 		Settings.apply())
 	grid.add_child(fs)
 	grid.add_child(Control.new())
@@ -822,15 +822,15 @@ func open_credits() -> void:
 	var vb: VBoxContainer = cv[1]
 	var logo := _heading("logo", 360, 180)
 	vb.add_child(logo)
-	vb.add_child(Kit.label("A cozy 3D platformer about Pip the Pillow,\nthree sleepy sheep and one very sleepy moon.", 20, Kit.LAVENDER_SOFT, 5))
+	vb.add_child(Kit.label("Yastık Pip, üç uykulu koyun ve çok uykulu bir ay hakkında\nsıcacık bir 3D platform oyunu.", 20, Kit.LAVENDER_SOFT, 5))
 	var sep := Control.new()
 	sep.custom_minimum_size.y = 6
 	vb.add_child(sep)
-	for line in [["Game Design & Code", "The Bedtime Bounce Team"], ["Plush Models & Textures", "Procedurally sewn in Blender"],
-			["Music-Box Lullaby & Chimes", "Synthesised live, note by note"], ["Engine", "Godot Engine 4.5"]]:
+	for line in [["Oyun Tasarımı & Kod", "Bedtime Bounce Ekibi"], ["Peluş Modeller & Dokular", "Blender'da üretildi"],
+			["Müzik Kutusu Ninnisi & Sesler", "Nota nota canlı üretildi"], ["Oyun Motoru", "Godot Engine 4.5"]]:
 		vb.add_child(Kit.label(line[0], 16, Kit.PINK.lightened(0.2), 4))
 		vb.add_child(Kit.label(line[1], 22, Kit.CREAM, 6))
-	vb.add_child(Kit.label("Thank you for playing. Sweet dreams! ✦", 18, Kit.GOLD_LIGHT, 5))
+	vb.add_child(Kit.label("Oynadığın için teşekkürler. Tatlı rüyalar! ✦", 18, Kit.GOLD_LIGHT, 5))
 	var back := _back_button(vb)
 	_open_modal(card)
 	(back as DreamButton).focus_quietly.call_deferred()
